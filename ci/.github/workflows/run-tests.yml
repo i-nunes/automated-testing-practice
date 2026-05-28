@@ -1,0 +1,56 @@
+name: Parallel Test Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      grep_tag:
+        description: 'Tag filter (e.g. @smoke or @regression)'
+        required: false
+        default: ''
+      job_batch_size:
+        description: 'Max features per job (default: 3)'
+        required: false
+        default: '3'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+      - name: Run generator
+        id: gen
+        env:
+          GREP_TAG: ${{ inputs.grep_tag }}
+          JOB_BATCH_SIZE: ${{ inputs.job_batch_size }}
+          FEATURE_DIR_CI: ./features
+          OUTPUT_FORMAT: json
+        run: |
+          MATRIX=$(go run ./generator/main.go)
+          echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
+
+run-tests:
+  needs: generate
+  runs-on: ubuntu-latest
+  strategy:
+    fail-fast: false
+    matrix: ${{ fromJson(needs.generate.outputs.matrix) }}
+  steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-go@v5
+      with:
+        go-version: '1.21'
+    - name: Build executor
+      run: go build -o ./bin/executor ./executor
+    - name: Run tests
+      env:
+        FILELIST: ${{ matrix.filelist }}
+        GREP_TAG: ${{ inputs.grep_tag }}
+        TEST_RUNNER_CMD: npx
+        TEST_RUNNER_ARGS: "playwright test {file}"
+        TEST_RUNNER_GREP_FLAG: "--grep"
+      run: ./bin/executor

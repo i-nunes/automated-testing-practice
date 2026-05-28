@@ -1,0 +1,42 @@
+# Go binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go test cache
+*.test
+*.out
+
+# Go workspace
+go.work
+
+# CI generated files
+generated-pipeline.yml
+ci/generated-pipeline.yml
+
+# Test artifacts
+output/
+test-results/
+screenshots/
+
+# Local environment
+.env
+.env.local
+
+# OS-specific
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary
+*.tmp
