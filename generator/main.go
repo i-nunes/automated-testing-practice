@@ -16,6 +16,7 @@ import (
     "strings"
 	"strconv"
 	"bytes"
+	"encoding/json"
 	"text/template"
 )
 
@@ -216,6 +217,26 @@ func generateYAML(jobs map[string]Job, batchSize int) string {
 	return buf.String()
 }
 
+// generateJSON outputs a GitHub Actions matrix JSON:
+// {"include":[{"filelist":"a.feature,b.feature"},{"filelist":"c.feature"}]}
+func generateJSON(jobs map[string]Job, batchSize int) string {
+	type Entry struct {
+		Filelist string `json:"filelist"`
+	}
+	var entries []Entry
+	for _, job := range jobs {
+		if len(job.Features) <= batchSize {
+			entries = append(entries, Entry{Filelist: strings.Join(job.Features, ",")})
+			continue
+		}
+		for _, part := range breakJob(job, batchSize) {
+			entries = append(entries, Entry{Filelist: strings.Join(part.Features, ",")})
+		}
+	}
+	out, _ := json.Marshal(map[string]any{"include": entries})
+	return string(out)
+}
+
 func main() {
 	featureDir := os.Getenv("FEATURE_DIR_CI")
 	if featureDir == "" {
@@ -232,5 +253,9 @@ func main() {
 	}
 
 	jobs := listJobs(featureDir, tag)
-	fmt.Print(generateYAML(jobs, batchSize))
+	if os.Getenv("OUTPUT_FORMAT") == "json" {
+		fmt.Print(generateJSON(jobs, batchSize))
+	} else {
+		fmt.Print(generateYAML(jobs, batchSize))
+	}
 }

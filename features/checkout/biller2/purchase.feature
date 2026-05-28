@@ -1,7 +1,7 @@
-@Regression @Checkout
+@regression @Checkout
 Feature: Purchase flow
 
-  @Smoke
+  @smoke
   Scenario: Successful credit card purchase
     Given a user with valid credentials
     When they submit a purchase with a valid card

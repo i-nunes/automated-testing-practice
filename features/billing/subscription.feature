@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Subscription management
 
-  @Smoke
+  @smoke
   Scenario: User subscribes to a plan
     Given an authenticated user with no active subscription
     When they select a plan and confirm payment

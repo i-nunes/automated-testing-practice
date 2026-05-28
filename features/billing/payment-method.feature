@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Payment method management
 
-  @Smoke
+  @smoke
   Scenario: Add a new credit card
     Given a logged-in user
     When they add a valid credit card

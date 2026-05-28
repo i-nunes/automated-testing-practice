@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Subscription reactivation
 
-  @Smoke
+  @smoke
   Scenario: Reactivate a cancelled subscription
     Given a user with a cancelled subscription still in grace period
     When they choose to reactivate

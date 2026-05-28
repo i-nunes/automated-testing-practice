@@ -1,7 +1,7 @@
-@Regression @Auth
+@regression @Auth
 Feature: Logout
 
-  @Smoke
+  @smoke
   Scenario: Successful logout
     Given a logged-in user
     When they click the logout button

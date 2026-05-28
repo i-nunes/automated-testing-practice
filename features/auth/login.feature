@@ -1,7 +1,7 @@
-@Regression @Auth
+@regression @Auth
 Feature: Login
 
-  @Smoke
+  @smoke
   Scenario: Valid login
     Given a registered user
     When they log in with correct credentials

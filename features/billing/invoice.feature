@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Invoice generation
 
-  @Smoke
+  @smoke
   Scenario: Invoice is generated after payment
     Given a completed payment
     When the billing cycle closes

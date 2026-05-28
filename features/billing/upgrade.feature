@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Plan upgrade
 
-  @Smoke
+  @smoke
   Scenario: Upgrade from basic to pro
     Given a user on the basic plan
     When they upgrade to the pro plan

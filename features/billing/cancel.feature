@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Subscription cancellation
 
-  @Smoke
+  @smoke
   Scenario: Cancel an active subscription
     Given a user with an active subscription
     When they cancel the subscription

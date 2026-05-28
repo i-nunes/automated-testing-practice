@@ -1,7 +1,7 @@
-@Regression @Billing
+@regression @Billing
 Feature: Coupon and discount codes
 
-  @Smoke
+  @smoke
   Scenario: Valid coupon reduces invoice total
     Given a user at the checkout step
     When they apply a valid discount coupon
